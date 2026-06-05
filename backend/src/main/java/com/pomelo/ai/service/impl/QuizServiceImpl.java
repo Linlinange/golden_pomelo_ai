@@ -209,10 +209,32 @@ public class QuizServiceImpl implements QuizService {
                 .build();
 
         try {
+            // Build enriched answers with mapped_attrs so the dashboard can parse scene/budget distributions
+            List<Map<String, Object>> enrichedAnswers = new ArrayList<>();
+            for (QuizSubmitRequest.AnswerItem answer : request.getAnswers()) {
+                Map<String, Object> enriched = new LinkedHashMap<>();
+                enriched.put("questionId", answer.getQuestionId());
+                enriched.put("optionIds", answer.getOptionIds());
+                Map<String, String> combinedAttrs = new LinkedHashMap<>();
+                for (Long optionId : answer.getOptionIds()) {
+                    QuizOption opt = chosenOptions.get(optionId);
+                    if (opt != null && opt.getMappedAttrs() != null) {
+                        try {
+                            Map<String, String> attrs = objectMapper.readValue(
+                                    opt.getMappedAttrs(),
+                                    new TypeReference<Map<String, String>>() {});
+                            combinedAttrs.putAll(attrs);
+                        } catch (Exception ignored) {}
+                    }
+                }
+                enriched.put("mapped_attrs", combinedAttrs);
+                enrichedAnswers.add(enriched);
+            }
+
             RecommendRecord record = new RecommendRecord();
             record.setUserId(request.getUserId());
             record.setPlatform(request.getPlatform() != null ? request.getPlatform() : "WEB");
-            record.setQuizAnswers(objectMapper.writeValueAsString(request.getAnswers()));
+            record.setQuizAnswers(objectMapper.writeValueAsString(enrichedAnswers));
             record.setRecommendProductIds(objectMapper.writeValueAsString(
                     items.stream().map(RecommendResultVO.RecommendItem::getProductId).collect(Collectors.toList())));
             record.setCreateTime(LocalDateTime.now());

@@ -419,7 +419,7 @@ function renderCharts() {
       series: [{
         type: 'pie', radius: ['45%', '72%'], center: ['50%', '45%'],
         data: (d.categoryDistribution || []).map(c => ({ name: c.category, value: c.count })),
-        label: { fontSize: 11 }, emphasis: { label: { fontSize: 16, fontWeight: 'bold' } },
+        label: { fontSize: 11, formatter: '{b}: {c}' }, emphasis: { label: { fontSize: 16, fontWeight: 'bold' } },
         color: ['#d4a843', '#e8684a', '#3d3226', '#f6d98a', '#f5997e']
       }]
     })
@@ -459,22 +459,39 @@ function renderCharts() {
       series: [{
         type: 'pie', radius: ['45%', '72%'], center: ['50%', '45%'],
         data: (d.sceneDistribution || []).map(s => ({ name: s.scene, value: s.count })),
-        label: { fontSize: 11 }, emphasis: { label: { fontSize: 16, fontWeight: 'bold' } },
+        label: { fontSize: 11, formatter: '{b}: {c}' }, emphasis: { label: { fontSize: 16, fontWeight: 'bold' } },
         color: ['#e8684a', '#d4a843', '#f5997e', '#f6d98a', '#3d3226']
       }]
     })
     chartRefs['_scene'] = chart
   }
+
+  // Budget distribution pie
+  const budgetEl = chartRefs['budget']
+  if (budgetEl) {
+    const chart = echarts.init(budgetEl)
+    chart.setOption({
+      tooltip: { trigger: 'item' },
+      legend: { bottom: 0, textStyle: { fontSize: 11 } },
+      series: [{
+        type: 'pie', radius: ['45%', '72%'], center: ['50%', '45%'],
+        data: (d.budgetDistribution || []).map(b => ({ name: b.range, value: b.count })),
+        label: { fontSize: 11, formatter: '{b}: {c}' }, emphasis: { label: { fontSize: 16, fontWeight: 'bold' } },
+        color: ['#3d3226', '#d4a843', '#e8684a', '#f6d98a', '#f5997e']
+      }]
+    })
+    chartRefs['_budget'] = chart
+  }
 }
 
 function disposeCharts() {
-  ['_trend', '_cat', '_bar', '_scene'].forEach(k => {
+  ['_trend', '_cat', '_bar', '_scene', '_budget'].forEach(k => {
     if (chartRefs[k]) { chartRefs[k].dispose(); delete chartRefs[k] }
   })
 }
 
 function resizeCharts() {
-  ['_trend', '_cat', '_bar', '_scene'].forEach(k => {
+  ['_trend', '_cat', '_bar', '_scene', '_budget'].forEach(k => {
     if (chartRefs[k]) chartRefs[k].resize()
   })
 }
@@ -482,6 +499,7 @@ function resizeCharts() {
 watch(dashboard, () => { nextTick(renderCharts) })
 watch(activeTab, (tab) => {
   if (tab === 'traceability') loadTraceability()
+  if (tab === 'dashboard') nextTick(renderCharts)
 })
 onMounted(() => {
   loadDashboard()
@@ -567,6 +585,10 @@ onUnmounted(() => {
         <div class="chart-card">
           <h3 class="chart-title">用户场景偏好</h3>
           <div :ref="el => setChartRef('scene', el)" class="chart-box"></div>
+        </div>
+        <div class="chart-card">
+          <h3 class="chart-title">用户预算偏好</h3>
+          <div :ref="el => setChartRef('budget', el)" class="chart-box"></div>
         </div>
       </div>
 

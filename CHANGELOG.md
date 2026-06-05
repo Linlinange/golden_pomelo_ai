@@ -1,5 +1,19 @@
 # Changelog
 
+## V1.2.1 (2026-06-05)
+
+### 修复
+- `RegisterView` 注册时 `Cannot create property 'value' on string '用户昵称'` — `stores/user.js` 中 `register()` 参数名 `nickname` 与 `ref('nickname')` 同名冲突，重命名为 `nick`
+- 管理后台数据概览"用户场景偏好"和"用户预算偏好"饼图始终灰色无数据 — `QuizServiceImpl` 保存 `quiz_answers` 时格式不匹配 Dashboard 解析逻辑，现写入时一并解析选项 `mapped_attrs` 合并存储
+- 答题提交未传 `userId` — `stores/quiz.js` 的 `submit()` 增加从 `userStore` 获取 `userId`
+
+### 优化
+- 数据概览切换子页切回时图表空白 — `AdminView.vue` 中 `watch(activeTab)` 增加 `dashboard` 时 `nextTick(renderCharts)`
+- 饼图标签增加数值显示 `formatter: '{b}: {c}'`
+- 数据概览新增"用户预算偏好"饼图（`budgetDistribution`）
+
+---
+
 ## V1.2 (2026-06-04)
 
 ### 新增

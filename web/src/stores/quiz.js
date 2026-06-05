@@ -58,10 +58,16 @@ export const useQuizStore = defineStore('quiz', () => {
     loading.value = true
     error.value = ''
     try {
+      const { useUserStore } = await import('../stores/user')
+      const userStore = useUserStore()
       const answerList = Object.entries(answers.value).map(([qid, oids]) => ({
         questionId: Number(qid), optionIds: oids
       }))
-      result.value = await api.submitQuiz({ answers: answerList, platform })
+      result.value = await api.submitQuiz({
+        answers: answerList,
+        platform,
+        userId: Number(userStore.userId) || null,
+      })
       return result.value
     } catch (e) {
       error.value = '提交失败，请检查网络后重试'

@@ -27,11 +27,11 @@ export const useUserStore = defineStore('user', () => {
     return data
   }
 
-  async function register(phone, password, nickname) {
-    const data = await api.register(phone, password, nickname)
+  async function register(phone, password, nick) {
+    const data = await api.register(phone, password, nick)
     token.value = data.token
     userId.value = String(data.userId)
-    nickname.value = data.nickname || '金柚爱好者'
+    nickname.value = data.nickname || nick || '金柚爱好者'
     avatarUrl.value = data.avatarUrl || ''
     role.value = data.role || 'USER'
     localStorage.setItem('token', data.token)
