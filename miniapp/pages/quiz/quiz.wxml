@@ -1,0 +1,42 @@
+﻿<view class="quiz-page">
+  <block wx:if="{{loading}}">
+    <view class="loading">加载中...</view>
+  </block>
+
+  <block wx:elif="{{questions.length}}">
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{(currentIndex / questions.length) * 100}}%"></view>
+    </view>
+    <view class="progress-dots">
+      <view wx:for="{{questions}}" wx:key="id" wx:for-index="i"
+        class="dot {{i === currentIndex ? 'active' : ''}} {{answers[item.id] && answers[item.id].length ? 'done' : ''}}">
+        {{i + 1}}
+      </view>
+    </view>
+
+    <view class="question-card">
+      <text class="q-label">第 {{currentIndex + 1}} / {{questions.length}} 题</text>
+      <text class="q-title">{{questions[currentIndex].questionText}}</text>
+
+      <view class="options">
+        <view wx:for="{{questions[currentIndex].options}}" wx:key="id"
+          class="option-btn {{answers[questions[currentIndex].id] && answers[questions[currentIndex].id].indexOf(item.id) >= 0 ? 'selected' : ''}}"
+          data-qid="{{questions[currentIndex].id}}" data-oid="{{item.id}}"
+          bindtap="selectOption">
+          <text class="opt-icon" wx:if="{{item.optionIcon}}">{{item.optionIcon}}</text>
+          <text class="opt-text">{{item.optionText}}</text>
+          <view class="opt-check" wx:if="{{answers[questions[currentIndex].id] && answers[questions[currentIndex].id].indexOf(item.id) >= 0}}">✓</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="quiz-nav">
+      <button class="btn-outline nav-btn" bindtap="prevQuestion" disabled="{{currentIndex === 0}}">上一题</button>
+      <button class="btn-accent nav-btn" bindtap="handleNext"
+        disabled="{{!answers[questions[currentIndex].id] || !answers[questions[currentIndex].id].length}}"
+        loading="{{submitting}}">
+        {{currentIndex === questions.length - 1 ? '🍊 查看结果' : '下一题'}}
+      </button>
+    </view>
+  </block>
+</view>

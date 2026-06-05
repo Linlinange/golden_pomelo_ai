@@ -1,0 +1,41 @@
+﻿<view class="index-page">
+  <view class="hero">
+    <view class="hero-bg"></view>
+    <view class="hero-content">
+      <view class="logo-area">
+        <text class="logo-emoji">🏠</text>
+        <text class="logo-text">客都智农</text>
+      </view>
+      <view class="hero-tag">
+        <text>梅州 · 世界客都</text>
+      </view>
+      <text class="hero-title">客都智农\n梅州特色农产品智能推荐</text>
+      <text class="hero-desc">金柚 · 嘉应茶 · 客都米\nAI 帮你找到最适合的那一款</text>
+      <button class="btn-accent hero-btn" bindtap="goQuiz">
+        开始智能推荐
+      </button>
+    </view>
+  </view>
+
+  <view class="features">
+    <view class="feature-item">
+      <text class="fi-icon">🤖</text>
+      <text class="fi-title">AI 智能推荐</text>
+      <text class="fi-desc">回答几道题，精准匹配</text>
+    </view>
+    <view class="feature-item">
+      <text class="fi-icon">🌿</text>
+      <text class="fi-title">产地直选</text>
+      <text class="fi-desc">梅州核心产区直供</text>
+    </view>
+    <view class="feature-item">
+      <text class="fi-icon">⚡</text>
+      <text class="fi-title">极速推荐</text>
+      <text class="fi-desc">1 分钟出结果</text>
+    </view>
+  </view>
+
+  <view class="bottom-hint">
+    <text>查看历史推荐 →</text>
+  </view>
+</view>

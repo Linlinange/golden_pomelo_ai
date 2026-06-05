@@ -1,0 +1,24 @@
+﻿<view class="history-page">
+  <view class="h-header" wx:if="{{history.length}}">
+    <text class="h-count">共 {{history.length}} 条记录</text>
+    <text class="h-clear" bindtap="clearAll">清空</text>
+  </view>
+
+  <block wx:if="{{history.length}}">
+    <view wx:for="{{history}}" wx:key="id" class="history-card card">
+      <text class="hc-time">{{item.time}}</text>
+      <view class="hc-products">
+        <view wx:for="{{item.recommendations}}" wx:key="productId" wx:for-item="rec"
+          class="hc-tag" data-pid="{{rec.productId}}" bindtap="goDetail">
+          {{rec.productName}}
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view wx:else class="empty">
+    <text style="font-size:80rpx;display:block;margin-bottom:20rpx">📋</text>
+    <text>还没有推荐记录</text>
+    <text style="display:block;margin-top:12rpx;color:var(--text-hint);font-size:24rpx">去首页答个题试试吧</text>
+  </view>
+</view>

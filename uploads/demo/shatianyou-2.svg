@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#d4a843;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#f0d175;stop-opacity:1"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg2)"/>
+  <rect x="30" y="30" width="340" height="240" rx="12" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+  <text x="200" y="110" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#fff">梅州沙田柚</text>
+  <text x="200" y="142" text-anchor="middle" font-family="sans-serif" font-size="26" fill="rgba(255,255,255,0.9)">礼盒装</text>
+  <text x="200" y="190" text-anchor="middle" font-family="sans-serif" font-size="44">🎁</text>
+  <text x="200" y="260" text-anchor="middle" font-family="sans-serif" font-size="11" fill="rgba(255,255,255,0.7)">客家金柚 AI 智荐</text>
+</svg>

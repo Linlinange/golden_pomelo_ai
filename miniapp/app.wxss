@@ -1,0 +1,62 @@
+﻿/* 客都智农小程序 — 全局样式 */
+
+page {
+  --primary: #d4a843;
+  --primary-light: #fef9ed;
+  --accent: #e8684a;
+  --accent-light: #fef0eb;
+  --bg: #f6f3ea;
+  --bg-card: #ffffff;
+  --text: #3d3226;
+  --text-secondary: #5a4636;
+  --text-hint: #9b8b6f;
+  --border: #e5ddcc;
+
+  font-family: "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+  font-size: 28rpx;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+/* ---- Buttons ---- */
+.btn-primary {
+  display: flex; align-items: center; justify-content: center;
+  padding: 24rpx 48rpx; border-radius: 16rpx;
+  background: var(--primary); color: #fff;
+  font-size: 30rpx; font-weight: 600; border: none;
+}
+.btn-primary:active { opacity: .85; }
+
+.btn-accent {
+  display: flex; align-items: center; justify-content: center;
+  padding: 24rpx 48rpx; border-radius: 16rpx;
+  background: var(--accent); color: #fff;
+  font-size: 30rpx; font-weight: 600; border: none;
+}
+.btn-accent:active { opacity: .85; }
+
+.btn-outline {
+  display: flex; align-items: center; justify-content: center;
+  padding: 22rpx 46rpx; border-radius: 16rpx;
+  border: 3rpx solid var(--primary); color: var(--primary);
+  font-size: 30rpx; font-weight: 600; background: #fff;
+}
+.btn-outline:active { background: var(--primary-light); }
+
+/* ---- Card ---- */
+.card {
+  background: var(--bg-card); border-radius: 16rpx;
+  box-shadow: 0 2rpx 16rpx rgba(212,168,67,0.08);
+  overflow: hidden;
+}
+
+/* ---- Container ---- */
+.container { padding: 24rpx; }
+
+/* ---- Text ---- */
+.text-hint { color: var(--text-hint); font-size: 24rpx; }
+.text-secondary { color: var(--text-secondary); }
+
+/* ---- Empty State ---- */
+.empty { text-align: center; padding: 120rpx 40rpx; color: var(--text-hint); }

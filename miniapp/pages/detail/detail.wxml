@@ -1,0 +1,34 @@
+﻿<view class="detail-page">
+  <block wx:if="{{loading}}">
+    <view class="loading">加载中...</view>
+  </block>
+
+  <block wx:elif="{{product}}">
+    <image class="detail-img" src="{{product.imageUrl || '/placeholder.png'}}" mode="aspectFill" />
+    <view class="detail-body">
+      <view class="tags" wx:if="{{product.tags}}">
+        <text class="tag" wx:for="{{product.tags.split(',')}}" wx:key="*this">{{item}}</text>
+      </view>
+      <text class="d-name">{{product.pomeloName}}</text>
+      <text class="d-origin">📍 {{product.origin}}</text>
+      <text class="d-price">{{product.priceRange}}</text>
+
+      <view class="specs">
+        <view class="spec"><text class="spec-label">品类</text><text>{{product.category}}</text></view>
+        <view class="spec"><text class="spec-label">规格</text><text>{{product.specification}}</text></view>
+        <view class="spec"><text class="spec-label">重量</text><text>{{product.weightRange}}</text></view>
+        <view class="spec"><text class="spec-label">季节</text><text>{{product.seasonInfo}}</text></view>
+      </view>
+
+      <view class="d-section" wx:if="{{product.tasteDescription}}">
+        <text class="d-section-title">口感</text>
+        <text class="d-section-text">{{product.tasteDescription}}</text>
+      </view>
+
+      <view class="d-section" wx:if="{{product.storyContent}}">
+        <text class="d-section-title">产地故事</text>
+        <text class="d-section-text">{{product.storyContent}}</text>
+      </view>
+    </view>
+  </block>
+</view>

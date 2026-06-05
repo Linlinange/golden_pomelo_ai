@@ -1,0 +1,6 @@
+# 数据文件 — 禁止删除
+data/
+uploads/
+*.db
+*.mv.db
+*.lock.db

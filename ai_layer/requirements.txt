@@ -1,0 +1,47 @@
+# ============================================================
+# 客都智农 AI Layer — Python 依赖
+# ============================================================
+
+# Web 框架
+fastapi==0.111.0
+uvicorn[standard]==0.30.1
+
+# Neo4j 图数据库驱动
+neo4j==5.21.0
+
+# 数据科学 & ML
+numpy==1.26.4
+pandas==2.2.2
+scikit-learn==1.5.0
+scipy==1.13.1
+
+# PyTorch（CPU 版，部署时按需切换 CUDA）
+torch==2.3.0
+torchvision==0.18.0
+
+# HuggingFace Transformers + PEFT（用于 ChatGLM LoRA 微调）
+transformers==4.41.2
+peft==0.11.1
+accelerate==0.30.1
+sentencepiece==0.2.0
+
+# 文案引擎：OCR + 语音
+paddlepaddle>=2.6.1,<4
+paddleocr==2.8.1
+openai-whisper==20240930
+opencv-python-headless==4.9.0.80
+soundfile==0.12.1
+# 文案引擎：4-bit 量化 + LoRA
+bitsandbytes==0.43.3
+
+# 工具库
+pydantic==2.7.3
+pydantic-settings==2.3.0
+python-dotenv==1.0.1
+loguru==0.7.2
+redis==5.0.7
+PyMySQL==1.1.1
+cryptography==42.0.8
+
+# 图像处理（可选，用于产品图分析）
+Pillow==10.3.0

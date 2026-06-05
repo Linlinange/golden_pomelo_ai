@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>客家金柚AI智荐系统 — 商业计划书</title>
+
+<style>
+  @page {
+    size: A4;
+    margin: 2cm 2.2cm;
+    @bottom-center {
+      content: "— " counter(page) " —";
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      font-size: 9pt;
+      color: #9b8b6f;
+    }
+  }
+  @page:first {
+    @bottom-center { content: none; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+    font-size: 11pt;
+    line-height: 1.8;
+    color: #3d3226;
+    max-width: 100%;
+  }
+
+  /* ===== COVER PAGE ===== */
+  .cover {
+    page-break-after: always;
+    text-align: center;
+    padding: 100px 60px 80px;
+    background: linear-gradient(180deg, #fef9ed 0%, #f6f3ea 35%, #ffffff 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .cover .logo {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d4a843 0%, #e8684a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    color: #fff;
+    box-shadow: 0 6px 28px rgba(212,168,67,0.35);
+  }
+  .cover h1 {
+    font-size: 26pt;
+    color: #3d3226;
+    margin: 0 0 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    border: none;
+    padding: 0;
+    page-break-before: auto;
+  }
+  .cover .tagline {
+    font-size: 13pt;
+    color: #d4a843;
+    margin-bottom: 40px;
+    letter-spacing: 4px;
+    font-weight: 500;
+  }
+  .cover .divider {
+    width: 80px;
+    height: 3px;
+    background: #d4a843;
+    margin: 0 auto 40px;
+  }
+  .cover .info-table {
+    margin: 0 auto;
+    text-align: left;
+    font-size: 11pt;
+    color: #5a4636;
+    line-height: 2.4;
+  }
+  .cover .info-table .label {
+    display: inline-block;
+    width: 100px;
+    color: #3d3226;
+    font-weight: 600;
+    text-align: right;
+    margin-right: 12px;
+  }
+
+  /* ===== HEADINGS ===== */
+  h1 {
+    font-size: 20pt;
+    color: #3d3226;
+    margin: 36px 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 2.5px solid #d4a843;
+    page-break-before: always;
+    page-break-after: avoid;
+  }
+  h1.chapter-one { page-break-before: avoid; }
+
+  h2 {
+    font-size: 15pt;
+    color: #5a4636;
+    margin: 26px 0 12px;
+    page-break-after: avoid;
+  }
+
+  h3 {
+    font-size: 12.5pt;
+    color: #3d3226;
+    margin: 20px 0 10px;
+    page-break-after: avoid;
+  }
+
+  h4 {
+    font-size: 11pt;
+    color: #5a4636;
+    margin: 14px 0 8px;
+    page-break-after: avoid;
+  }
+
+  /* ===== PARAGRAPHS & LISTS ===== */
+  p { margin: 8px 0; text-align: justify; }
+  ul, ol { margin: 8px 0 8px 20px; }
+  li { margin: 4px 0; }
+
+  /* ===== TABLES ===== */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+  thead th {
+    background: #d4a843;
+    color: #fff;
+    padding: 9px 10px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 10pt;
+  }
+  tbody td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #ece4d0;
+    text-align: center;
+  }
+  tbody td:first-child { text-align: left; }
+  tbody tr:nth-child(even) { background: #fef9ed; }
+
+  /* ===== BLOCKQUOTE ===== */
+  blockquote {
+    margin: 14px 0;
+    padding: 14px 18px;
+    background: #fef9ed;
+    border-left: 4px solid #d4a843;
+    font-size: 10.5pt;
+    color: #5a4636;
+    page-break-inside: avoid;
+  }
+  blockquote p { margin: 0; }
+
+  /* ===== CODE / PRE ===== */
+  pre {
+    background: #faf8f0;
+    border: 1px solid #ece4d0;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 8.5pt;
+    line-height: 1.5;
+    overflow-x: auto;
+    page-break-inside: avoid;
+    font-family: "Courier New", Consolas, monospace;
+    white-space: pre-wrap;
+  }
+  code {
+    background: #faf8f0;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 9.5pt;
+  }
+  pre code { background: none; padding: 0; }
+
+  /* ===== HR ===== */
+  hr {
+    border: none;
+    border-top: 1px solid #ece4d0;
+    margin: 28px 0;
+  }
+
+  /* ===== STRONG / EM ===== */
+  strong { color: #3d3226; }
+
+  /* ===== BACK COVER ===== */
+  .back-cover {
+    page-break-before: always;
+    text-align: center;
+    padding: 100px 40px;
+    background: linear-gradient(0deg, #fef9ed 0%, #f6f3ea 35%, #ffffff 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .back-cover h2 {
+    font-size: 22pt;
+    color: #3d3226;
+    margin-bottom: 14px;
+    border: none;
+  }
+  .back-cover .slogan {
+    font-size: 16pt;
+    color: #d4a843;
+    margin: 30px 0;
+    letter-spacing: 3px;
+  }
+  .back-cover .contact {
+    margin-top: 36px;
+    font-size: 11pt;
+    color: #5a4636;
+    line-height: 2.2;
+  }
+
+  /* ===== PRINT ===== */
+  @media print {
+    body { font-size: 10.5pt; }
+    h1 { font-size: 18pt; }
+    h2 { font-size: 13pt; }
+  }
+</style>
+
+</head>
+<body>
+
+<div class="cover">
+  <div class="logo">&#127818;</div>
+  <h1>客家金柚AI智荐系统</h1>
+  <p class="tagline">AI赋能金柚产业&ensp;·&ensp;科技助力乡村振兴</p>
+  <div class="divider"></div>
+  <div class="info-table">
+    <div><span class="label">项目名称</span>客家金柚特色农产品AI智荐系统</div>
+    <div><span class="label">参赛赛道</span>青年红色筑梦之旅</div>
+    <div><span class="label">参赛组别</span>创意组</div>
+    <div><span class="label">团队名称</span>[待填写]</div>
+    <div><span class="label">项目负责人</span>[待填写]</div>
+    <div><span class="label">指导教师</span>[待填写]</div>
+    <div><span class="label">所属学院</span>[待填写]</div>
+    <div><span class="label">提交日期</span>2026年6月</div>
+  </div>
+</div>
+
+<h2 id="_1">第一章 执行概要</h2>
+<h3 id="11">1.1 项目简介</h3>
+<p>客家金柚特色农产品AI智荐系统是一套AI驱动的梅州金柚智能推荐与客家文化传播平台。系统通过人工智能技术，帮助消费者在琳琅满目的金柚产品中快速找到最合适的选择，同时助力梅州农户拓展销路、提升品牌溢价，以科技手段推动金柚产业数字化升级，为乡村振兴贡献青春力量。</p>
+<h3 id="12">1.2 核心痛点</h3>
+<p>梅州金柚产业面临"信息不对称"的核心困境：</p>
+<ul>
+<li><strong>消费者端</strong>：面对沙田柚、蜜柚、礼盒装等众多品类和规格，缺乏专业选购知识，不会挑选好柚、不敢放心购买</li>
+<li><strong>农户端</strong>：优质金柚卖不上好价钱，销售渠道单一，品牌溢价能力弱，丰产不丰收</li>
+<li><strong>文化端</strong>：客家金柚文化（围龙屋、中秋节、客家习俗）缺乏数字化传播载体，年轻一代对金柚文化认知不足</li>
+</ul>
+<h3 id="13">1.3 解决方案</h3>
+<p>我们打造了"AI智能推荐 + 知识问答 + 文案生成"三位一体的数字化平台：</p>
+<ul>
+<li><strong>AI智能推荐</strong>：用户通过简短问答表达需求（自己吃/送礼/商务），AI精准推荐最匹配的金柚产品</li>
+<li><strong>AI知识问答</strong>：涵盖金柚选购、保存、营养、文化等全方位知识，随问随答</li>
+<li><strong>AI文案生成</strong>：为农户和商家自动生成金柚营销文案，降低新媒体运营门槛</li>
+<li><strong>金柚知识库</strong>：结构化存储品种、产地、文化、营养等数据，构建垂直领域知识图谱</li>
+</ul>
+<h3 id="14">1.4 项目亮点</h3>
+<table>
+<thead>
+<tr>
+<th>亮点</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>技术创新</strong></td>
+<td>意图识别+融合排序双层AI算法，LLM语义理解与规则引擎混合架构</td>
+</tr>
+<tr>
+<td><strong>文化传承</strong></td>
+<td>深植客家围龙屋文化基因，金柚知识图谱融入文化维度</td>
+</tr>
+<tr>
+<td><strong>助农增收</strong></td>
+<td>免费向梅州农户开放，帮助好柚卖出好价钱</td>
+</tr>
+<tr>
+<td><strong>双端覆盖</strong></td>
+<td>Web端+微信小程序双端覆盖，降低用户使用门槛</td>
+</tr>
+</tbody>
+</table>
+<h3 id="15">1.5 项目成果</h3>
+<ul>
+<li>已完成Web前端、微信小程序、Spring Boot后端、AI算法层的全栈开发</li>
+<li>构建了完整的品牌设计体系（"金色围屋"设计哲学）</li>
+<li>实现了基于多维度属性匹配的智能推荐引擎</li>
+<li>搭建了可视化管理后台，支持产品、题目、用户、推荐记录的全面管理</li>
+<li>支持DeepSeek等主流大语言模型接入，具备AI能力扩展基础</li>
+</ul>
+<h3 id="16">1.6 愿景</h3>
+<p>成为梅州金柚产业数字化转型的标杆项目，以AI技术为桥梁连接消费者与农户，让每一颗金柚都能找到懂它的消费者，让每一位农户都能因金柚而过上更好的生活。</p>
+<hr />
+<h2 id="_2">第二章 项目背景与市场分析</h2>
+<h3 id="21">2.1 政策背景</h3>
+<p>本项目深度契合国家战略方向：</p>
+<ul>
+<li><strong>乡村振兴战略</strong>：党的十九大提出实施乡村振兴战略，产业振兴是重中之重。数字乡村建设是实现乡村振兴的重要路径</li>
+<li><strong>广东省"百千万工程"</strong>：广东省实施"百县千镇万村高质量发展工程"，明确提出推动县域特色产业发展，促进城乡区域协调发展</li>
+<li><strong>《"媒体+"赋能"百千万工程"农产品市场体系建设行动方案（2025-2027年）》</strong>：全国首个省级"媒体+"助力乡村振兴政策文件，提出8大重点任务推动农产品市场体系建设</li>
+<li><strong>"网络强村"专项行动</strong>：广东省委网信办推出"六个100"系列行动，系统推进数字乡村建设，包含100个乡村直播间、100场直播实训、100部乡村短视频等</li>
+<li><strong>2026年中央一号文件</strong>：强调"培育壮大县域富民产业"，为特色农产品数字化发展提供政策红利</li>
+</ul>
+<h3 id="22">2.2 产业背景</h3>
+<p>梅州是广东省最大的柚果产区、全球最大的沙田柚生产基地、全国第二大柚类生产基地。</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>金柚种植总面积</td>
+<td>约65万亩</td>
+</tr>
+<tr>
+<td>年总产量</td>
+<td>约115万吨</td>
+</tr>
+<tr>
+<td>全产业链年产值</td>
+<td>突破89亿元</td>
+</tr>
+<tr>
+<td>品牌价值</td>
+<td>227.5亿元（"粤字号"区域公用品牌百强榜榜首）</td>
+</tr>
+<tr>
+<td>带动农户</td>
+<td>超10万户，从业人数超100万</td>
+</tr>
+<tr>
+<td>龙头企业</td>
+<td>68家市级以上重点农业龙头企业</td>
+</tr>
+<tr>
+<td>产业园区</td>
+<td>1个国家级+5个省级现代农业产业园</td>
+</tr>
+</tbody>
+</table>
+<p>梅州柚已入选<strong>广东省20个百亿元级现代农业产业集群</strong>（2025年4月入选）。全国每5个柚子就有1个产自梅州。</p>
+<h3 id="23">2.3 痛点分析</h3>
+<h4 id="_3">消费者端痛点</h4>
+<ul>
+<li><strong>信息不对称</strong>：普通消费者缺乏金柚品质鉴别能力，面对沙田柚、蜜柚、水晶柚等不同品类无从选择</li>
+<li><strong>场景匹配困难</strong>：自己吃、送礼、商务、节庆等不同场景需要不同规格和价位的金柚，消费者缺乏选购指导</li>
+<li><strong>文化认知缺失</strong>：金柚背后的客家文化（如围龙屋中秋供月习俗）未得到有效传播，消费缺乏文化认同感</li>
+</ul>
+<h4 id="_4">农户端痛点</h4>
+<ul>
+<li><strong>销售渠道单一</strong>：多数农户依赖传统批发市场或中间商，利润被层层压缩</li>
+<li><strong>品牌溢价不足</strong>：优质金柚缺乏品牌化包装和营销能力，无法获得品质溢价</li>
+<li><strong>数字化能力弱</strong>：农户普遍缺乏新媒体运营、电商营销等数字化技能</li>
+</ul>
+<h4 id="_5">文化端痛点</h4>
+<ul>
+<li><strong>传承断层</strong>：年轻一代对客家金柚文化认知淡薄</li>
+<li><strong>传播载体缺失</strong>：缺乏将传统文化进行数字化呈现和传播的有效工具</li>
+</ul>
+<h3 id="24">2.4 市场规模</h3>
+<ul>
+<li><strong>梅州金柚直接消费市场</strong>：年产值89亿元，且仍在增长</li>
+<li><strong>中国农产品电商市场</strong>：2025年农产品网络零售额持续增长，生鲜电商渗透率不断提升</li>
+<li><strong>AI+农业市场</strong>：智慧农业市场规模快速增长，AI在农产品推荐、品质分级、营销等环节的应用前景广阔</li>
+<li><strong>礼品市场</strong>：金柚作为中秋节、春节等传统节日礼品，具有巨大的季节性礼品市场规模</li>
+</ul>
+<h3 id="25">2.5 目标用户画像</h3>
+<table>
+<thead>
+<tr>
+<th>用户类型</th>
+<th>特征</th>
+<th>需求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>品质消费者</td>
+<td>25-45岁，注重生活品质</td>
+<td>想买好金柚但不会选，需要可信推荐</td>
+</tr>
+<tr>
+<td>礼品采购者</td>
+<td>30-55岁，企业行政/个人</td>
+<td>需要得体、有文化内涵的送礼方案</td>
+</tr>
+<tr>
+<td>客家文化爱好者</td>
+<td>不限年龄，对客家文化有兴趣</td>
+<td>通过金柚了解客家文化、寻找文化认同</td>
+</tr>
+<tr>
+<td>金柚农户/合作社</td>
+<td>梅州本地农户</td>
+<td>需要数字化工具拓展销路、提升品牌</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_6">第三章 产品与服务</h2>
+<h3 id="31">3.1 产品概述</h3>
+<p>客家金柚AI智荐系统是一套覆盖Web端和微信小程序的全栈数字化平台，以"AI推荐引擎"为核心，整合金柚知识库、智能问答、文案生成等功能，为消费者提供一站式金柚选购服务，为农户提供数字化营销赋能。</p>
+<h3 id="32">3.2 核心功能模块</h3>
+<h4 id="ai">功能一：AI智能推荐（核心功能）</h4>
+<p>用户通过7道简短问答表达自己的需求偏好（食用场景、预算范围、口味偏好、送礼对象等），系统基于意图识别和融合排序算法，从金柚产品库中智能匹配Top 3最合适的产品，并生成个性化的推荐理由。</p>
+<p><strong>推荐维度覆盖</strong>：<br />
+- 品类匹配（沙田柚、蜜柚、水晶柚、礼盒装）<br />
+- 场景匹配（自用、送礼、商务、节庆）<br />
+- 价格匹配（经济实惠、品质优选、高端礼赠）<br />
+- 产地偏好（梅县核心产区、有机种植基地）<br />
+- 口感特征（甜度、水分、果肉细腻度）</p>
+<h4 id="ai_1">功能二：AI知识问答</h4>
+<p>基于金柚知识库和大语言模型，回答用户关于金柚的全方位问题：<br />
+- 选购指南：如何挑选好金柚？什么样的金柚最甜？<br />
+- 保存方法：金柚如何保存更久？需要放冰箱吗？<br />
+- 营养知识：金柚有什么营养价值？适合什么人群？<br />
+- 文化故事：梅州金柚的历史？为什么叫"沙田柚"？<br />
+- 食用方法：金柚皮有什么妙用？柚子茶怎么做？</p>
+<h4 id="ai_2">功能三：AI文案生成</h4>
+<p>面向农户和商家的智能营销文案生成工具，输入产品信息和目标平台，自动生成适配不同渠道（朋友圈、小红书、抖音、电商详情页）的营销文案，降低农产品数字化营销门槛。</p>
+<h4 id="_7">功能四：金柚知识库</h4>
+<p>结构化存储梅州金柚全维度信息：<br />
+- 品种信息（沙田柚、蜜柚、水晶柚等品种特征对比）<br />
+- 产地档案（梅县、大埔、五华等各产区特色）<br />
+- 文化故事（客家围龙屋、中秋供月、金柚节的民俗传统）<br />
+- 营养数据（维生素C含量、柚皮苷功效等科学数据）<br />
+- 保鲜技巧（不同温湿度下的最佳保存方案）</p>
+<h3 id="33">3.3 产品界面</h3>
+<p><strong>Web端</strong>（Vue 3 + Vite）：<br />
+- 首页：品牌展示区（"梅州山水间，一颗好金柚"），精选产品推荐<br />
+- AI推荐页：7题问答式交互，进度条导航，一键获取推荐结果<br />
+- 推荐结果页：Top 3产品卡片，含匹配度得分、推荐理由、价格、详情入口<br />
+- 产品库页：品类筛选、关键词搜索、网格展示<br />
+- 产品详情页：大图展示、规格参数、口感描述、产地故事<br />
+- 个人中心：推荐历史、个人信息管理</p>
+<p><strong>微信小程序端</strong>：<br />
+- 与Web端功能对齐，适配微信生态<br />
+- 支持微信一键登录<br />
+- 方便社交分享和裂变传播</p>
+<h3 id="34">3.4 技术架构</h3>
+<p>系统采用四层架构设计：</p>
+<pre><code>┌─────────────────────────────────────┐
+│  前端层    │ Vue 3 Web端 │ 微信小程序 │
+├─────────────────────────────────────┤
+│  业务层    │ Spring Boot 3.2 后端服务  │
+│           │ RESTful API │ JWT认证   │
+├─────────────────────────────────────┤
+│  AI算法层  │ Python Flask AI引擎      │
+│           │ 意图识别 │ 融合排序 │ 内容生成│
+├─────────────────────────────────────┤
+│  数据层    │ MySQL 8.0 │ Redis 7.0   │
+└─────────────────────────────────────┘
+</code></pre>
+<ul>
+<li><strong>前端</strong>：Vue 3.4 + Vite 5.4 + Vue Router 4.3 + Pinia 2.1</li>
+<li><strong>后端</strong>：Spring Boot 3.2.5 + MyBatis-Plus 3.5.6 + JWT + BCrypt</li>
+<li><strong>AI层</strong>：Python Flask + DeepSeek API（支持ChatGLM/讯飞星火多模型切换）</li>
+<li><strong>数据</strong>：MySQL 8.0（业务数据）+ Redis 7.0（缓存加速）</li>
+</ul>
+<h3 id="35">3.5 创新点</h3>
+<ol>
+<li><strong>双路意图识别</strong>：LLM语义理解+关键词规则引擎的混合架构，LLM不可用时自动降级为规则引擎，保证服务高可用</li>
+<li><strong>融合排序算法</strong>：规则式三维度打分（价格匹配×0.40 + 场景适配×0.35 + 客家特征×0.25）与LLM语义评分进行50/50融合，兼顾效率与智能</li>
+<li><strong>客家文化知识图谱</strong>：将客家围龙屋文化、节庆习俗、产地区域特色嵌入推荐逻辑，推荐结果兼具商业精准度与文化温度</li>
+<li><strong>多模型适配器</strong>：抽象LLM接口，支持DeepSeek、ChatGLM-4、讯飞星火等多种大模型灵活切换，不绑定单一供应商</li>
+<li><strong>算法参数可配置</strong>：推荐权重、融合比例等参数可通过管理后台实时调整，支持A/B测试和持续优化</li>
+</ol>
+<hr />
+<h2 id="_8">第四章 技术方案</h2>
+<h3 id="41">4.1 整体技术架构</h3>
+<pre><code>                    ┌──────────┐
+                    │   Nginx  │ (反向代理+静态资源)
+                    └────┬─────┘
+                         │
+         ┌───────────────┼───────────────┐
+         ▼               ▼               ▼
+   ┌──────────┐   ┌──────────┐   ┌──────────┐
+   │ Vue 3    │   │ 微信小程序│   │ Admin    │
+   │ (端口3000)│   │ (WeChat) │   │ (管理后台)│
+   └────┬─────┘   └────┬─────┘   └────┬─────┘
+        │              │              │
+        └──────────────┼──────────────┘
+                       │ /api/*
+                       ▼
+              ┌─────────────────┐
+              │  Spring Boot    │
+              │  (端口8080)      │
+              │  JWT Auth       │
+              │  REST API       │
+              └────────┬────────┘
+                       │
+          ┌────────────┼────────────┐
+          ▼            ▼            ▼
+   ┌──────────┐ ┌──────────┐ ┌──────────┐
+   │  MySQL   │ │  Redis   │ │  Flask   │
+   │  (3306)  │ │  (6379)  │ │  (5000)  │
+   └──────────┘ └──────────┘ └────┬─────┘
+                                   │
+                                   ▼
+                           ┌──────────────┐
+                           │  DeepSeek API │
+                           │  (LLM服务)    │
+                           └──────────────┘
+</code></pre>
+<h3 id="42">4.2 核心技术一：双路意图识别</h3>
+<p>用户输入的自然语言需求（如"我想买一箱金柚送给岳父，中秋节用，预算300左右"）通过两条路径并行处理：</p>
+<p><strong>路径一：LLM语义理解</strong><br />
+- 调用DeepSeek API进行意图分类（BUY/QA）<br />
+- 提取结构化约束：场景=送礼, 对象=长辈, 节日=中秋, 预算=300, 品类=金柚</p>
+<p><strong>路径二：关键词规则引擎</strong><br />
+- 基于预设词典进行关键词匹配<br />
+- 提取规则化约束条件（作为LLM结果的补充和校验）</p>
+<p><strong>融合策略</strong>：LLM结果为主，规则结果为辅。当LLM不可用时（网络故障、API超限等），自动切换为纯规则模式，确保服务不中断。</p>
+<h3 id="43">4.3 核心技术二：融合排序算法</h3>
+<p><strong>第一阶段：规则粗排</strong><br />
+从产品库中基于约束条件粗筛候选集（品类、价格区间、场景标签匹配）</p>
+<p><strong>第二阶段：多维度精排</strong><br />
+对候选产品进行三维度加权打分：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th style="text-align: center;">权重</th>
+<th>评分依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>价格匹配度</td>
+<td style="text-align: center;">0.40</td>
+<td>产品价格与用户预算的偏差程度</td>
+</tr>
+<tr>
+<td>场景适配度</td>
+<td style="text-align: center;">0.35</td>
+<td>产品gift_scene_tags与用户使用场景的匹配程度</td>
+</tr>
+<tr>
+<td>客家特征度</td>
+<td style="text-align: center;">0.25</td>
+<td>产品的产地正宗性、文化故事丰富度、非遗/地理标志属性</td>
+</tr>
+</tbody>
+</table>
+<p><strong>第三阶段：LLM语义增强</strong><br />
+取规则评分Top-N送入LLM进行语义层面再评估，LLM从口感描述、文化内涵、送礼寓意等维度给出0-100的语义评分，与规则评分50/50融合得到最终排序。</p>
+<p><strong>结果输出</strong>：Top 3产品 + 个性化推荐理由（融合匹配关键词和文化叙事）</p>
+<h3 id="44">4.4 核心技术三：多模型适配器</h3>
+<p>抽象统一的LLM调用接口，支持多种大语言模型：</p>
+<pre><code>LLMAdapter (抽象接口)
+  ├── DeepSeekAdapter    (默认，性价比高)
+  ├── ChatGLM4Adapter    (备用，国产可控)
+  └── SparkAdapter       (备用，讯飞星火)
+</code></pre>
+<p>每个适配器实现统一的 <code>invoke(prompt, temperature)</code> 方法，内置指数退避重试策略（最大2次重试）。通过配置文件即可切换模型，无需修改业务代码。</p>
+<h3 id="45">4.5 技术优势</h3>
+<table>
+<thead>
+<tr>
+<th>优势</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>高可用</strong></td>
+<td>LLM不可用时自动降级为规则引擎，不依赖单一外部服务</td>
+</tr>
+<tr>
+<td><strong>低成本</strong></td>
+<td>规则引擎处理大部分流量，LLM仅用于语义增强环节</td>
+</tr>
+<tr>
+<td><strong>可配置</strong></td>
+<td>推荐权重、融合比例、Top-N等参数管理后台实时可调</td>
+</tr>
+<tr>
+<td><strong>可扩展</strong></td>
+<td>多模型适配器支持快速接入新的大语言模型</td>
+</tr>
+<tr>
+<td><strong>安全性</strong></td>
+<td>JWT认证、BCrypt密码加密、角色权限控制</td>
+</tr>
+</tbody>
+</table>
+<h3 id="46">4.6 知识产权保护</h3>
+<ul>
+<li>核心算法方案以技术秘密方式保护</li>
+<li>已整理完整的技术文档和设计文档</li>
+<li>规划申请软件著作权</li>
+</ul>
+<hr />
+<h2 id="_9">第五章 竞品分析</h2>
+<h3 id="51">5.1 竞品全景</h3>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th style="text-align: center;">传统电商平台</th>
+<th style="text-align: center;">内容社交平台</th>
+<th style="text-align: center;"><strong>我们的系统</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>代表</td>
+<td style="text-align: center;">淘宝/拼多多/京东</td>
+<td style="text-align: center;">小红书/抖音</td>
+<td style="text-align: center;">客家金柚AI智荐</td>
+</tr>
+<tr>
+<td>金柚品类专业性</td>
+<td style="text-align: center;">★★☆☆☆</td>
+<td style="text-align: center;">★★★☆☆</td>
+<td style="text-align: center;">★★★★★</td>
+</tr>
+<tr>
+<td>AI个性化推荐</td>
+<td style="text-align: center;">通用推荐算法</td>
+<td style="text-align: center;">内容推荐算法</td>
+<td style="text-align: center;"><strong>金柚垂直AI推荐</strong></td>
+</tr>
+<tr>
+<td>客家文化深度</td>
+<td style="text-align: center;">☆☆☆☆☆</td>
+<td style="text-align: center;">★★☆☆☆</td>
+<td style="text-align: center;">★★★★★</td>
+</tr>
+<tr>
+<td>选购决策辅助</td>
+<td style="text-align: center;">评价/销量排序</td>
+<td style="text-align: center;">种草笔记</td>
+<td style="text-align: center;"><strong>AI问答+场景匹配</strong></td>
+</tr>
+<tr>
+<td>农户赋能</td>
+<td style="text-align: center;">开店工具</td>
+<td style="text-align: center;">内容创作工具</td>
+<td style="text-align: center;"><strong>AI文案生成+知识库</strong></td>
+</tr>
+<tr>
+<td>信任感</td>
+<td style="text-align: center;">依赖评价体系</td>
+<td style="text-align: center;">依赖KOL背书</td>
+<td style="text-align: center;"><strong>专业权威+文化温度</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="52">5.2 差异化优势</h3>
+<ol>
+<li><strong>垂直深耕</strong>：专注金柚单一品类，不做大而全，做深做透——这是大型电商平台不可能投入的方向</li>
+<li><strong>AI驱动决策</strong>：不是简单的"按销量排序"，而是基于用户真实需求场景的智能匹配</li>
+<li><strong>文化附加值</strong>：将客家文化嵌入推荐逻辑，"买金柚"同时"懂客家"，创造情感价值</li>
+<li><strong>农户友好</strong>：免费开放、AI文案辅助，真正解决农户数字化营销能力不足的问题</li>
+<li><strong>地方特色鲜明</strong>：立足梅州、服务梅州，具有不可复制的地域优势</li>
+</ol>
+<h3 id="53">5.3 竞争壁垒</h3>
+<ul>
+<li><strong>数据壁垒</strong>：持续积累的金柚知识库、用户偏好数据、推荐反馈数据，形成垂直领域数据资产</li>
+<li><strong>算法壁垒</strong>：金柚垂直领域的推荐算法参数经过持续优化，通用平台难以复制</li>
+<li><strong>文化壁垒</strong>：客家文化知识的深度理解和数字化表达，需要深厚的本土文化积累</li>
+<li><strong>生态壁垒</strong>：与梅州金柚协会、合作社、产区的合作关系网络</li>
+</ul>
+<hr />
+<h2 id="_10">第六章 商业模式</h2>
+<h3 id="61">6.1 价值主张</h3>
+<table>
+<thead>
+<tr>
+<th>利益相关方</th>
+<th>核心价值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>消费者</strong></td>
+<td>省心选好柚，了解客家文化，获得可信赖的选购指导</td>
+</tr>
+<tr>
+<td><strong>农户/合作社</strong></td>
+<td>拓展数字化销路，提升品牌溢价，获得AI营销赋能</td>
+</tr>
+<tr>
+<td><strong>政府/行业协会</strong></td>
+<td>金柚产业数字化转型的示范工具，乡村振兴的科技样板</td>
+</tr>
+<tr>
+<td><strong>客家文化传承</strong></td>
+<td>以金柚为载体，数字化传播客家文化，连接年轻一代</td>
+</tr>
+</tbody>
+</table>
+<h3 id="62">6.2 商业模式画布</h3>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>客户细分</strong></td>
+<td>金柚消费者、礼品采购者、梅州金柚农户/合作社、地方政府</td>
+</tr>
+<tr>
+<td><strong>价值主张</strong></td>
+<td>AI精准推荐+客家文化体验+农户数字化赋能</td>
+</tr>
+<tr>
+<td><strong>渠道通路</strong></td>
+<td>微信小程序（主力）、Web端、合作社地推、金柚文化节</td>
+</tr>
+<tr>
+<td><strong>客户关系</strong></td>
+<td>AI自助服务、推荐历史沉淀、社区互动</td>
+</tr>
+<tr>
+<td><strong>收入来源</strong></td>
+<td>合作社SaaS服务费、政府项目合作、文化内容授权</td>
+</tr>
+<tr>
+<td><strong>核心资源</strong></td>
+<td>AI推荐引擎、金柚知识库、客家文化数据、技术团队</td>
+</tr>
+<tr>
+<td><strong>关键业务</strong></td>
+<td>算法持续优化、知识库建设、用户增长、农户合作拓展</td>
+</tr>
+<tr>
+<td><strong>重要伙伴</strong></td>
+<td>梅州金柚协会、地方合作社、嘉应学院、DeepSeek等AI厂商</td>
+</tr>
+<tr>
+<td><strong>成本结构</strong></td>
+<td>服务器、API调用费、开发人力、运营推广</td>
+</tr>
+</tbody>
+</table>
+<h3 id="63">6.3 盈利模式</h3>
+<p>本项目定位为<strong>社会价值优先</strong>的公益型创新项目，基础服务免费向消费者和农户开放。在实现社会价值的基础上，探索可持续运营模式：</p>
+<ul>
+<li><strong>合作社SaaS服务</strong>（短期）：为金柚合作社提供高级数据分析、精准营销等增值服务，年费制</li>
+<li><strong>政府项目合作</strong>（中期）：承接金柚产业数字化、智慧农业相关政府项目</li>
+<li><strong>文化内容授权</strong>（长期）：客家金柚文化数字内容向文旅、教育等领域授权</li>
+</ul>
+<h3 id="64">6.4 公益性承诺</h3>
+<ul>
+<li>消费者端AI推荐、知识问答等基础功能<strong>永久免费</strong></li>
+<li>梅州地区农户/合作社<strong>免费使用</strong>产品展示和AI文案生成功能</li>
+<li>金柚知识库以开放API形式向研究机构和公益组织开放</li>
+</ul>
+<h3 id="65">6.5 运营模式</h3>
+<ul>
+<li><strong>技术运营</strong>：嘉应学院计算机学院科研团队负责系统持续迭代和算法优化</li>
+<li><strong>产业对接</strong>：与梅州金柚协会建立合作，通过协会触达各产区合作社和农户</li>
+<li><strong>用户增长</strong>：以嘉应学院师生为种子用户，通过金柚文化节、中秋送礼场景实现裂变传播</li>
+<li><strong>内容运营</strong>：持续丰富金柚知识库和文化内容，建立金柚领域的专业权威性</li>
+</ul>
+<hr />
+<h2 id="_11">第七章 项目成果</h2>
+<h3 id="71">7.1 已完成的开发工作</h3>
+<h4 id="_12">前端开发</h4>
+<table>
+<thead>
+<tr>
+<th>成果</th>
+<th>技术栈</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web端应用</td>
+<td>Vue 3.4 + Vite 5.4</td>
+<td>完整的9个页面（首页、推荐、结果、产品库、详情、登录、注册、个人中心、管理后台）</td>
+</tr>
+<tr>
+<td>微信小程序</td>
+<td>微信原生框架</td>
+<td>4个Tab页（首页、AI智荐、文案、我的）+ 多个子页面</td>
+</tr>
+<tr>
+<td>品牌设计系统</td>
+<td>CSS变量体系</td>
+<td>金柚金/客家米白/柚皮红/客家棕 完整色彩体系，金色围屋设计哲学</td>
+</tr>
+</tbody>
+</table>
+<h4 id="_13">后端开发</h4>
+<table>
+<thead>
+<tr>
+<th>成果</th>
+<th>技术栈</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RESTful API服务</td>
+<td>Spring Boot 3.2.5</td>
+<td>40+ API端点，覆盖认证、推荐、产品、管理四大模块</td>
+</tr>
+<tr>
+<td>推荐引擎</td>
+<td>Java规则引擎</td>
+<td>多维度属性匹配评分算法，品类/场景/价格/产地/口感全维度</td>
+</tr>
+<tr>
+<td>管理后台</td>
+<td>Spring Boot + MyBatis-Plus</td>
+<td>产品CRUD、题目管理、用户管理、推荐记录、系统配置</td>
+</tr>
+<tr>
+<td>数据可视化</td>
+<td>ECharts 5</td>
+<td>仪表盘4大图表：推荐趋势折线图、品类分布饼图、产品排行柱状图、场景偏好饼图</td>
+</tr>
+</tbody>
+</table>
+<h4 id="ai_3">AI算法层</h4>
+<table>
+<thead>
+<tr>
+<th>成果</th>
+<th>技术栈</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>意图识别模块</td>
+<td>Python + LLM</td>
+<td>双路意图分类（LLM语义+关键词规则），智能降级</td>
+</tr>
+<tr>
+<td>融合排序引擎</td>
+<td>Python</td>
+<td>三维度规则打分+LLM语义增强，50/50融合</td>
+</tr>
+<tr>
+<td>多模型适配器</td>
+<td>Python</td>
+<td>支持DeepSeek/ChatGLM/讯飞星火，指数退避重试</td>
+</tr>
+<tr>
+<td>LLM调用日志</td>
+<td>MySQL</td>
+<td>全量审计日志，可追溯每次AI调用的输入输出和耗时</td>
+</tr>
+</tbody>
+</table>
+<h4 id="_14">数据库设计</h4>
+<ul>
+<li>6张核心业务表：sys_user、golden_pomelo_knowledge、quiz_question、quiz_option、recommend_record、sys_config</li>
+<li>完整的索引设计和外键约束</li>
+<li>支持H2内嵌数据库（Demo模式）和MySQL（生产模式）双模式切换</li>
+</ul>
+<h3 id="72">7.2 技术成果</h3>
+<ul>
+<li>完整的前后端分离架构，代码结构清晰，注释规范</li>
+<li>双模式运行：演示模式（H2内存数据库，零配置启动）和生产模式（MySQL+Redis）</li>
+<li>JWT Token认证体系，BCrypt密码加密，角色权限控制</li>
+<li>RESTful API设计规范，统一的请求响应格式</li>
+</ul>
+<h3 id="73">7.3 设计成果</h3>
+<ul>
+<li>《品牌视觉规范》（BRAND_GUIDELINES.md）：完整的设计系统文档，含色彩、字体、组件、布局四大规范</li>
+<li>《设计哲学》（DESIGN_PHILOSOPHY.md）："金色围屋"设计理念，文化+科技的融合表达</li>
+<li>Logo设计：金柚轮廓+客家围龙屋元素</li>
+</ul>
+<h3 id="74">7.4 文档成果</h3>
+<ul>
+<li>完整的技术架构文档</li>
+<li>API接口文档</li>
+<li>数据库设计文档</li>
+<li>部署运维文档</li>
+</ul>
+<hr />
+<h2 id="_15">第八章 团队介绍</h2>
+<h3 id="81">8.1 核心成员</h3>
+<blockquote>
+<p>注：以下为框架模板，请根据实际团队成员信息填写。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>姓名</th>
+<th>专业</th>
+<th>角色</th>
+<th>核心职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[姓名]</td>
+<td>计算机科学与技术</td>
+<td>项目负责人/后端开发</td>
+<td>系统架构设计、Spring Boot后端开发、AI算法实现</td>
+</tr>
+<tr>
+<td>[姓名]</td>
+<td>软件工程</td>
+<td>前端开发</td>
+<td>Vue 3前端开发、微信小程序开发、UI交互设计</td>
+</tr>
+<tr>
+<td>[姓名]</td>
+<td>数据科学与大数据</td>
+<td>AI算法</td>
+<td>意图识别、推荐排序算法、LLM提示工程</td>
+</tr>
+<tr>
+<td>[姓名]</td>
+<td>市场营销/电子商务</td>
+<td>市场运营</td>
+<td>商业模式设计、用户调研、农户对接</td>
+</tr>
+<tr>
+<td>[姓名]</td>
+<td>视觉传达设计</td>
+<td>品牌设计</td>
+<td>品牌视觉体系、UI设计、营销物料</td>
+</tr>
+<tr>
+<td>[姓名]</td>
+<td>[待填写]</td>
+<td>[待填写]</td>
+<td>[待填写]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="82">8.2 指导教师</h3>
+<table>
+<thead>
+<tr>
+<th>姓名</th>
+<th>职称/研究方向</th>
+<th>指导贡献</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[教师姓名]</td>
+<td>[职称/研究方向]</td>
+<td>项目整体方向指导、算法方案评审</td>
+</tr>
+<tr>
+<td>[教师姓名]</td>
+<td>[职称/研究方向]</td>
+<td>产业对接资源、商业模式优化</td>
+</tr>
+</tbody>
+</table>
+<h3 id="83">8.3 团队优势</h3>
+<ul>
+<li><strong>跨学科协作</strong>：计算机科学+数据科学+市场营销+视觉设计，覆盖项目所需的全部核心能力</li>
+<li><strong>本土优势</strong>：团队成员来自梅州及周边地区，了解金柚产业和客家文化</li>
+<li><strong>技术实力</strong>：具备全栈开发能力和AI算法研发能力</li>
+<li><strong>执行力强</strong>：已在有限时间内完成完整系统开发和多轮迭代</li>
+</ul>
+<h3 id="84">8.4 组织架构</h3>
+<pre><code>                项目负责人
+                    │
+    ┌───────┬───────┼───────┬───────┐
+    ▼       ▼       ▼       ▼       ▼
+  技术组  算法组  产品组  设计组  运营组
+(后端+前端)(AI引擎)(需求+体验)(品牌+UI)(市场+农户)
+</code></pre>
+<hr />
+<h2 id="_16">第九章 营销策略</h2>
+<h3 id="91">9.1 目标市场定位</h3>
+<p><strong>第一阶段（立足梅州）</strong>：以梅州本地金柚消费市场和农户为主要服务对象，在嘉应学院和金柚主产区建立品牌认知</p>
+<p><strong>第二阶段（辐射广东）</strong>：以广东省农产品礼品市场为目标，重点突破中秋、春节两大送礼旺季</p>
+<p><strong>第三阶段（走向全国）</strong>：借助微信生态和短视频平台，将梅州金柚和客家文化推向全国消费者</p>
+<h3 id="92">9.2 推广策略</h3>
+<h4 id="_17">线上推广</h4>
+<table>
+<thead>
+<tr>
+<th>渠道</th>
+<th>策略</th>
+<th>目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>微信小程序</strong></td>
+<td>社交裂变：推荐结果一键分享、金柚知识卡片转发</td>
+<td>通过微信社交链自然传播</td>
+</tr>
+<tr>
+<td><strong>短视频平台</strong></td>
+<td>金柚知识科普、AI推荐过程展示、客家文化故事</td>
+<td>建立专业权威+文化认同</td>
+</tr>
+<tr>
+<td><strong>SEO/内容营销</strong></td>
+<td>金柚选购指南、金柚知识文章</td>
+<td>获取搜索引擎精准流量</td>
+</tr>
+<tr>
+<td><strong>校园社群</strong></td>
+<td>嘉应学院师生微信群、朋友圈</td>
+<td>种子用户冷启动</td>
+</tr>
+</tbody>
+</table>
+<h4 id="_18">线下推广</h4>
+<table>
+<thead>
+<tr>
+<th>渠道</th>
+<th>策略</th>
+<th>目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>金柚文化节</strong></td>
+<td>现场展示AI推荐功能、免费提供选购指导</td>
+<td>直面目标用户，建立口碑</td>
+</tr>
+<tr>
+<td><strong>合作社地推</strong></td>
+<td>走访梅州主要金柚合作社，培训使用</td>
+<td>获取农户端用户</td>
+</tr>
+<tr>
+<td><strong>校园活动</strong></td>
+<td>创新创业展示、中秋节校园推广</td>
+<td>种子用户激活</td>
+</tr>
+<tr>
+<td><strong>产学研对接</strong></td>
+<td>与梅州农业农村局、金柚协会合作</td>
+<td>获取政策支持和产业资源</td>
+</tr>
+</tbody>
+</table>
+<h3 id="93">9.3 用户增长路径</h3>
+<pre><code>种子用户（嘉应学院师生+合作社农户）
+    │
+    ▼
+口碑传播（推荐结果分享+文化内容转发）
+    │
+    ▼
+KOL/媒体关注（创新创业典型+乡村振兴案例）
+    │
+    ▼
+平台效应（消费者↔农户双边网络效应）
+</code></pre>
+<h3 id="94">9.4 季节性营销节奏</h3>
+<p>金柚消费具有明显的季节性特征，营销节奏与金柚产季同步：</p>
+<ul>
+<li><strong>8-9月（蜜柚上市季）</strong>：蜜柚推荐专题、开学季校园推广</li>
+<li><strong>10-12月（沙田柚上市季+中秋节）</strong>：送礼推荐专题、客家文化内容密集输出</li>
+<li><strong>1-2月（春节送礼季）</strong>：年货推荐、企业团购对接</li>
+<li><strong>3-7月（淡季）</strong>：知识库建设、算法优化、新功能开发</li>
+</ul>
+<hr />
+<h2 id="_19">第十章 财务预测</h2>
+<h3 id="101">10.1 启动成本</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: center;">费用（元）</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>云服务器（1年）</td>
+<td style="text-align: center;">3,000-5,000</td>
+<td>2核4G云服务器，部署后端+AI层</td>
+</tr>
+<tr>
+<td>DeepSeek API调用费</td>
+<td style="text-align: center;">2,000-5,000</td>
+<td>按Token计费，开发测试+初期运营</td>
+</tr>
+<tr>
+<td>域名+SSL证书</td>
+<td style="text-align: center;">200-500</td>
+<td>首年</td>
+</tr>
+<tr>
+<td>微信小程序认证</td>
+<td style="text-align: center;">300</td>
+<td>微信认证年审费</td>
+</tr>
+<tr>
+<td>开发工具/IDE</td>
+<td style="text-align: center;">0</td>
+<td>使用开源/免费工具</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align: center;"><strong>5,500-10,800</strong></td>
+<td>约1万元启动</td>
+</tr>
+</tbody>
+</table>
+<h3 id="102">10.2 三年收入预测（乐观）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">年份</th>
+<th>收入来源</th>
+<th style="text-align: center;">预估收入（元）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">第1年</td>
+<td>政府/学校创新创业资助</td>
+<td style="text-align: center;">5,000-10,000</td>
+</tr>
+<tr>
+<td style="text-align: center;">第2年</td>
+<td>合作社SaaS服务（10家×500元）+ 政府项目</td>
+<td style="text-align: center;">15,000-30,000</td>
+</tr>
+<tr>
+<td style="text-align: center;">第3年</td>
+<td>合作社SaaS（30家×500元）+ 政府项目 + 内容授权</td>
+<td style="text-align: center;">50,000-100,000</td>
+</tr>
+</tbody>
+</table>
+<h3 id="103">10.3 三年收入预测（保守）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">年份</th>
+<th style="text-align: center;">预估收入（元）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">第1年</td>
+<td style="text-align: center;">3,000-5,000</td>
+</tr>
+<tr>
+<td style="text-align: center;">第2年</td>
+<td style="text-align: center;">8,000-15,000</td>
+</tr>
+<tr>
+<td style="text-align: center;">第3年</td>
+<td style="text-align: center;">20,000-40,000</td>
+</tr>
+</tbody>
+</table>
+<h3 id="104">10.4 资金用途</h3>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th style="text-align: center;">占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>技术研发（服务器、API、工具）</td>
+<td style="text-align: center;">40%</td>
+</tr>
+<tr>
+<td>运营推广（活动、物料、地推）</td>
+<td style="text-align: center;">35%</td>
+</tr>
+<tr>
+<td>团队建设（培训、交流、激励）</td>
+<td style="text-align: center;">25%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="105">10.5 社会效益预测</h3>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: center;">第1年</th>
+<th style="text-align: center;">第2年</th>
+<th style="text-align: center;">第3年</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>服务消费者（人次）</td>
+<td style="text-align: center;">1,000+</td>
+<td style="text-align: center;">5,000+</td>
+<td style="text-align: center;">20,000+</td>
+</tr>
+<tr>
+<td>合作农户/合作社（家）</td>
+<td style="text-align: center;">5-10</td>
+<td style="text-align: center;">20-30</td>
+<td style="text-align: center;">50-100</td>
+</tr>
+<tr>
+<td>金柚知识库条目</td>
+<td style="text-align: center;">100+</td>
+<td style="text-align: center;">300+</td>
+<td style="text-align: center;">1,000+</td>
+</tr>
+<tr>
+<td>带动金柚销售（预估）</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">50万+</td>
+<td style="text-align: center;">200万+</td>
+</tr>
+<tr>
+<td>提供勤工助学岗位</td>
+<td style="text-align: center;">3-5个</td>
+<td style="text-align: center;">5-8个</td>
+<td style="text-align: center;">10+个</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_20">第十一章 风险与应对</h2>
+<h3 id="111">11.1 技术风险</h3>
+<table>
+<thead>
+<tr>
+<th>风险</th>
+<th>影响</th>
+<th style="text-align: center;">概率</th>
+<th>应对措施</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LLM API服务不稳定</td>
+<td>推荐/问答功能无法使用</td>
+<td style="text-align: center;">中</td>
+<td>规则引擎自动降级，保证核心功能不中断</td>
+</tr>
+<tr>
+<td>DeepSeek服务涨价</td>
+<td>API调用成本上升</td>
+<td style="text-align: center;">低</td>
+<td>多模型适配器支持切换到更经济的模型</td>
+</tr>
+<tr>
+<td>数据安全漏洞</td>
+<td>用户信息泄露</td>
+<td style="text-align: center;">低</td>
+<td>JWT+BCrypt+HTTPS多层防护，定期安全审计</td>
+</tr>
+<tr>
+<td>系统性能瓶颈</td>
+<td>高并发下响应变慢</td>
+<td style="text-align: center;">低</td>
+<td>Redis缓存+数据库索引优化+读写分离</td>
+</tr>
+</tbody>
+</table>
+<h3 id="112">11.2 市场风险</h3>
+<table>
+<thead>
+<tr>
+<th>风险</th>
+<th>影响</th>
+<th style="text-align: center;">概率</th>
+<th>应对措施</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用户增长缓慢</td>
+<td>平台活跃度低</td>
+<td style="text-align: center;">中</td>
+<td>校园+合作社双渠道冷启动，降低对自然增长的依赖</td>
+</tr>
+<tr>
+<td>农户参与度低</td>
+<td>供给端内容不足</td>
+<td style="text-align: center;">中</td>
+<td>提供AI文案生成降低农户内容创作门槛，合作社集中对接</td>
+</tr>
+<tr>
+<td>季节性需求波动</td>
+<td>淡季用户流失</td>
+<td style="text-align: center;">高</td>
+<td>淡季强化知识库建设，推出金柚文化内容维持用户黏性</td>
+</tr>
+</tbody>
+</table>
+<h3 id="113">11.3 竞争风险</h3>
+<table>
+<thead>
+<tr>
+<th>风险</th>
+<th>影响</th>
+<th style="text-align: center;">概率</th>
+<th>应对措施</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大型电商平台进入金柚垂直领域</td>
+<td>流量被分流</td>
+<td style="text-align: center;">低</td>
+<td>深耕客家文化差异化和本土化优势，大厂难以复制</td>
+</tr>
+<tr>
+<td>同类创业项目出现</td>
+<td>同质化竞争</td>
+<td style="text-align: center;">中</td>
+<td>持续迭代算法壁垒，积累金柚垂直数据资产</td>
+</tr>
+</tbody>
+</table>
+<h3 id="114">11.4 团队风险</h3>
+<table>
+<thead>
+<tr>
+<th>风险</th>
+<th>影响</th>
+<th style="text-align: center;">概率</th>
+<th>应对措施</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心成员毕业离校</td>
+<td>团队断层</td>
+<td style="text-align: center;">高</td>
+<td>建立完善的文档体系，低年级梯队培养，项目知识不依赖个人</td>
+</tr>
+<tr>
+<td>团队成员精力不足</td>
+<td>开发进度慢</td>
+<td style="text-align: center;">中</td>
+<td>合理分工，利用假期集中开发，模块化降低协作成本</td>
+</tr>
+</tbody>
+</table>
+<h3 id="115">11.5 政策风险</h3>
+<table>
+<thead>
+<tr>
+<th>风险</th>
+<th>影响</th>
+<th style="text-align: center;">概率</th>
+<th>应对措施</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI监管政策变化</td>
+<td>大模型调用受限</td>
+<td style="text-align: center;">低</td>
+<td>架构支持本地部署开源模型（如ChatGLM），不依赖单一云服务</td>
+</tr>
+<tr>
+<td>数据合规要求提高</td>
+<td>用户数据收集受限</td>
+<td style="text-align: center;">低</td>
+<td>最小化数据收集原则，用户隐私优先设计</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_21">第十二章 发展规划</h2>
+<h3 id="121-620266-12">12.1 短期目标（6个月，2026年6月-12月）</h3>
+<ul>
+<li><strong>技术完善</strong>：完成AI算法层与后端对接，实现LLM智能推荐在Web端和小程序端上线</li>
+<li><strong>种子用户</strong>：在嘉应学院积累500+注册用户，与2-3个梅州金柚合作社建立合作</li>
+<li><strong>金柚产季运营</strong>：配合2026年金柚上市季（9-12月）开展首轮推广，验证产品市场匹配度</li>
+<li><strong>产品库建设</strong>：录入50+金柚产品信息，每个产品包含完整的多维度属性数据</li>
+<li><strong>参赛展示</strong>：以完整的产品形态参加中国国际大学生创新大赛，展示项目价值</li>
+</ul>
+<h3 id="122-1-22027-2028">12.2 中期目标（1-2年，2027-2028年）</h3>
+<ul>
+<li><strong>功能升级</strong>：</li>
+<li>上线AI文案生成功能，为农户提供一站式营销工具</li>
+<li>推出金柚品质AI视觉识别功能（拍照识别金柚品质等级）</li>
+<li>接入更多AI模型，优化推荐精准度</li>
+<li><strong>市场拓展</strong>：覆盖梅州主要金柚产区（梅县、大埔、五华等），合作合作社达20-30家</li>
+<li><strong>用户增长</strong>：注册用户突破5,000+，月活用户1,000+</li>
+<li><strong>数据积累</strong>：金柚知识库条目300+，推荐记录数据集10,000+条，支撑算法持续优化</li>
+<li><strong>品牌建设</strong>：成为梅州金柚产业数字化转型的标杆项目，获得省级以上创新创业竞赛奖项</li>
+</ul>
+<h3 id="123-3-52029-2031">12.3 长期目标（3-5年，2029-2031年）</h3>
+<ul>
+<li><strong>品类扩展</strong>：从金柚扩展至客家特色农产品全品类——</li>
+<li>客家娘酒</li>
+<li>梅菜干</li>
+<li>盐焗鸡</li>
+<li>客家酿豆腐相关食材</li>
+<li>平远脐橙</li>
+<li><strong>平台升级</strong>：从智能推荐平台升级为"客家农产品AI数字贸易平台"，提供从推荐、营销到供应链管理的全链路数字化服务</li>
+<li><strong>技术输出</strong>：将AI推荐引擎SaaS化，向其他特色农产品品类和产区输出技术能力</li>
+<li><strong>文化传承</strong>：建成国内最具影响力的客家农产品文化数字档案馆</li>
+<li><strong>社会影响</strong>：服务覆盖广东省主要特色农产品产区，带动就业岗位50+，年带动农产品销售额1,000万+</li>
+</ul>
+<h3 id="124">12.4 里程碑路线图</h3>
+<pre><code>2026 Q3-Q4    2027             2028             2029-2031
+    │            │                │                  │
+    ▼            ▼                ▼                  ▼
+ ┌──────┐  ┌──────────┐   ┌──────────┐   ┌──────────────┐
+ │AI上线│→│功能完善  │→│品类扩展  │→│平台化+SaaS化 │
+ │种子用户│ │市场拓展  │  │品牌建设  │  │技术输出      │
+ │参赛展示│ │数据积累  │  │省级标杆  │  │文化传承      │
+ └──────┘  └──────────┘   └──────────┘   └──────────────┘
+</code></pre>
+<hr />
+<h2 id="_22">封底</h2>
+<div class="back-cover">
+
+**客家金柚特色农产品AI智荐系统**
+
+*AI赋能金柚产业，科技助力乡村振兴*
+
+---
+
+**联系方式**
+
+负责人：[姓名]
+电话：[手机号]
+邮箱：[邮箱地址]
+
+**扫码体验**
+
+[微信小程序码]
+
+---
+
+*"AI懂金柚，更懂客家人"*
+
+---
+
+**嘉应学院 · [学院名称]**
+**2026年6月**
+
+</div>
+</body>
+</html>

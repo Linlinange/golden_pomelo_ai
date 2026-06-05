@@ -1,0 +1,30 @@
+﻿<view class="result-page" wx:if="{{result}}">
+  <view class="result-header">
+    <text class="result-badge">🎉 你的专属推荐</text>
+    <text class="result-title">为你找到 {{result.recommendations.length}} 款好产品</text>
+  </view>
+
+  <view class="result-list">
+    <view wx:for="{{result.recommendations}}" wx:key="productId" class="result-card card">
+      <view class="rank-badge rank-{{index + 1}}">{{index + 1}}</view>
+      <image class="rc-img" src="{{item.imageUrl || '/placeholder.png'}}" mode="aspectFill" data-pid="{{item.productId}}" bindtap="goDetail" />
+      <view class="rc-body">
+        <text class="rc-name" data-pid="{{item.productId}}" bindtap="goDetail">{{item.productName}}</text>
+        <text class="rc-origin">📍 {{item.origin}}</text>
+        <view class="rc-score">
+          <view class="score-bar" style="width: {{(item.matchScore || 0) * 10}}%"></view>
+          <text class="score-text">匹配度 {{item.matchScore || '0'}} 分</text>
+        </view>
+        <text class="rc-reason" wx:if="{{item.reason}}">"{{item.reason}}"</text>
+        <view class="rc-footer">
+          <text class="rc-price">{{item.priceRange}}</text>
+          <text class="rc-link" data-pid="{{item.productId}}" bindtap="goDetail">查看详情 →</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="result-actions">
+    <button class="btn-accent result-btn" bindtap="goQuiz">🔄 重新答题</button>
+  </view>
+</view>
